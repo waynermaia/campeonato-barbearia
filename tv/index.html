@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Campeonato · Lucas Barbearia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#07070a; --txt:#f7f2e8; --mut:#9d968a; --fraco:#514b42;
+    --ouro:#e9c46a; --ouro2:#b8862f; --ouro3:#fff1c4; --ok:#7fe3a1; --falta:#f29a6b;
+    --vidro:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.022));
+    --borda:rgba(255,255,255,.085);
+    --serifa:"Playfair Display",Georgia,"Times New Roman",serif; --sans:"Outfit","Segoe UI",Roboto,Arial,sans-serif;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; background:var(--bg); overflow:hidden; font-family:var(--sans); color:var(--txt); }
+  svg.ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  #palco { position:absolute; left:0; top:0; width:1280px; height:720px; transform-origin:0 0; overflow:hidden; background:var(--bg); }
+
+  /* ---------- fundo vivo (só transform e opacity: leve) ---------- */
+  .luz { position:absolute; border-radius:50%; will-change:transform; pointer-events:none; }
+  .luz.a { width:900px; height:900px; left:560px; top:-520px; background:radial-gradient(closest-side,rgba(233,196,106,.26),rgba(233,196,106,0)); animation:deriva1 22s ease-in-out infinite alternate; }
+  .luz.b { width:760px; height:760px; left:-320px; top:330px; background:radial-gradient(closest-side,rgba(184,134,47,.17),rgba(184,134,47,0)); animation:deriva2 28s ease-in-out infinite alternate; }
+  .luz.c { width:520px; height:520px; left:820px; top:420px; background:radial-gradient(closest-side,rgba(120,150,255,.07),rgba(120,150,255,0)); animation:deriva1 34s ease-in-out infinite alternate-reverse; }
+  @keyframes deriva1 { to { transform:translate(-140px,90px) scale(1.12); } }
+  @keyframes deriva2 { to { transform:translate(160px,-70px) scale(1.08); } }
+  .trama { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px); background-size:64px 64px; -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%); mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%); }
+  .po { position:absolute; bottom:-10px; width:4px; height:4px; border-radius:50%; background:var(--ouro3); opacity:0; will-change:transform,opacity; animation:sobe linear infinite; }
+  @keyframes sobe { 0% { transform:translate(0,0) scale(.6); opacity:0; } 12% { opacity:.75; } 80% { opacity:.35; } 100% { transform:translate(var(--dx),-760px) scale(1.2); opacity:0; } }
+
+  #cena { position:absolute; inset:0; padding:26px 44px 16px; display:flex; flex-direction:column; }
+
+  /* ---------- cabeçalho ---------- */
+  header { display:flex; align-items:center; gap:22px; }
+  .emblema { width:104px; height:104px; flex:none; display:grid; place-items:center; }
+  .logotopo { width:100%; height:100%; object-fit:contain; filter:brightness(0) invert(1) drop-shadow(0 3px 10px rgba(233,196,106,.35)); animation:surge .7s cubic-bezier(.2,.8,.2,1) both; }
+  .emblema .disco { width:100%; height:100%; border-radius:50%; display:grid; place-items:center; font-size:34px; color:#3b2a06;
+    background:radial-gradient(circle at 30% 26%,#fff6d3,#f1cb68 36%,#bf8b2c 70%,#6e4b10);
+    box-shadow:inset 0 0 0 2px rgba(255,244,205,.6), inset 0 0 0 6px rgba(120,82,18,.35), inset 0 -6px 12px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.6), 0 0 34px rgba(233,196,106,.28);
+    animation:emb 9s ease-in-out infinite; }
+  @keyframes emb { 0%,58%,100% { transform:rotateY(-22deg) rotateX(6deg); } 29% { transform:rotateY(22deg) rotateX(-4deg); } 78% { transform:rotateY(338deg) rotateX(0); } 79% { transform:rotateY(-22deg) rotateX(6deg); } }
+  .tit { flex:1; min-width:0; }
+  .marca { font-size:13px; letter-spacing:6px; text-transform:uppercase; color:var(--ouro); font-weight:500; display:flex; align-items:center; gap:12px; }
+  .marca::after { content:""; height:1px; width:120px; background:linear-gradient(90deg,var(--ouro),transparent); }
+  h1 { font-family:var(--serifa); font-size:46px; font-weight:700; line-height:1.12; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; animation:surge .7s cubic-bezier(.2,.8,.2,1) both; }
+  h1 em { font-style:italic; font-weight:600; background:linear-gradient(100deg,#b8862f,#fff1c4 45%,#e9c46a 60%,#b8862f); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:brilho 6s linear infinite; padding-right:6px; }
+  @keyframes brilho { to { background-position:-220% 0; } }
+  @keyframes surge { from { opacity:0; transform:translateY(14px); } }
+  .hora { text-align:right; }
+  .hora b { font-size:44px; font-weight:300; line-height:1; letter-spacing:1px; font-variant-numeric:tabular-nums; }
+  .hora span { display:block; color:var(--mut); font-size:13px; font-weight:500; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
+  .fio { height:1px; margin-top:14px; background:linear-gradient(90deg,transparent,rgba(233,196,106,.75) 18%,rgba(233,196,106,.2) 70%,transparent); transform-origin:left; animation:abre 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes abre { from { transform:scaleX(0); } }
+
+  main { flex:1; min-height:0; padding-top:12px; display:flex; flex-direction:column; perspective:1400px; }
+
+  /* ---------- indicadores ---------- */
+  .kpis { display:flex; gap:14px; margin-bottom:10px; }
+  .kpi { flex:1; background:var(--vidro); border:1px solid var(--borda); border-radius:16px; padding:9px 18px; display:flex; align-items:center; gap:14px; animation:entra .7s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--k)*90ms); }
+  .kpi .ki { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:21px; color:var(--ouro); background:rgba(233,196,106,.1); border:1px solid rgba(233,196,106,.25); }
+  .kpi .kv { font-size:34px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.5px; }
+  .kpi .kl { color:var(--mut); font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:1.6px; line-height:1.35; }
+
+  /* ---------- linhas ---------- */
+  .grade { flex:1; min-height:0; display:flex; flex-direction:column; }
+  .lin { display:grid; grid-template-columns:54px minmax(0,1fr) 150px 150px 116px 116px 130px 72px; align-items:center; column-gap:12px; padding:0 16px 0 12px; }
+  .kpi.fd .ki { color:#ff9db0; background:rgba(255,157,176,.1); border-color:rgba(255,157,176,.28); }
+  .fidc { position:relative; z-index:1; }  .cab { color:var(--mut); font-size:11.5px; font-weight:500; letter-spacing:2.2px; text-transform:uppercase; padding-bottom:7px; }
+  .cab span { display:flex; align-items:center; gap:7px; white-space:nowrap; overflow:hidden; }
+  .cab .ic { font-size:15px; color:var(--ouro); }
+  .corpo { flex:1; min-height:0; display:flex; flex-direction:column; gap:7px; }
+  .corpo .lin { flex:1; min-height:0; max-height:76px; position:relative; overflow:hidden; background:var(--vidro); border:1px solid var(--borda); border-radius:16px;
+    transform-origin:50% 100%; animation:entra .55s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(60ms + var(--k)*45ms); }
+  @keyframes entra { from { opacity:0; transform:translateY(22px) rotateX(-22deg) scale(.985); } }
+  .corpo .lin.p1 { background:linear-gradient(100deg,rgba(233,196,106,.2),rgba(233,196,106,.05) 42%,rgba(255,255,255,.03)); border-color:rgba(233,196,106,.5); box-shadow:0 10px 34px rgba(233,196,106,.1); }
+  .corpo .lin.p1::after { content:""; position:absolute; top:0; bottom:0; left:0; width:160px; background:linear-gradient(100deg,transparent,rgba(255,244,205,.2),transparent); transform:translateX(-200px) skewX(-18deg); animation:varre 5.5s ease-in-out 1.4s infinite; }
+  @keyframes varre { 0% { transform:translateX(-200px) skewX(-18deg); } 38%,100% { transform:translateX(1320px) skewX(-18deg); } }
+
+  /* lista longa (8 ou mais profissionais): linhas baixas, tudo em uma linha só */
+  .dz .corpo { gap:5px; }
+  .dz .corpo .lin { max-height:46px; border-radius:12px; }
+  .dz .med { width:28px; height:28px; font-size:14px; }
+  .dz .med.n { font-size:13px; }
+  .dz .quem { gap:10px; }
+  .dz .av { width:28px; height:28px; font-size:11px; box-shadow:inset 0 0 0 1.5px var(--c,#e9c46a); }
+  .dz .nome { font-size:19px; line-height:1.25; }
+  .dz .meta { gap:8px; }
+  .dz .anel { width:26px; height:26px; }
+  .dz .mt { display:flex; align-items:baseline; gap:6px; white-space:nowrap; }
+  .dz .mt small { font-size:9.5px; letter-spacing:1.3px; }
+  .dz .mt b, .dz .mt.fidc b { font-size:18px !important; line-height:1.2; }
+  .dz .mt.ok b { font-size:15px !important; }
+  .dz .nd { font-size:17px; }
+  .dz .num { font-size:21px; }
+  .dz .num small { display:none; }
+  .dz .dodia { font-size:10px; padding:2px 8px; }
+  /* cinco indicadores no topo: aperta para caber sem quebrar o rótulo */
+  .kpis.k5 { gap:10px; }
+  .kpis.k5 .kpi { padding:9px 12px; gap:10px; }
+  .kpis.k5 .ki { width:34px; height:34px; font-size:18px; border-radius:10px; }
+  .kpis.k5 .kv { font-size:30px; }
+  .kpis.k5 .kl { font-size:10.5px; letter-spacing:1.1px; }
+
+  /* medalhas 3D */
+  .med { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-size:19px; font-weight:700; position:relative; z-index:1; }
+  .med.n { color:var(--mut); font-weight:500; font-size:17px; border:1px solid var(--borda); background:rgba(255,255,255,.03); }
+  .med.m { color:#33250a; animation:moeda 5s ease-in-out infinite; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5), inset 0 0 0 4px rgba(0,0,0,.12), inset 0 -4px 8px rgba(0,0,0,.32), 0 6px 14px rgba(0,0,0,.55); }
+  .med.m1 { background:radial-gradient(circle at 30% 26%,#fff6d3,#f1cb68 36%,#bf8b2c 70%,#6e4b10); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5), inset 0 0 0 4px rgba(0,0,0,.12), inset 0 -4px 8px rgba(0,0,0,.32), 0 6px 14px rgba(0,0,0,.55), 0 0 22px rgba(233,196,106,.45); }
+  .med.m2 { background:radial-gradient(circle at 30% 26%,#ffffff,#d5dae2 36%,#8e96a3 70%,#4c525c); color:#23272e; animation-delay:-1.6s; }
+  .med.m3 { background:radial-gradient(circle at 30% 26%,#ffe2c4,#dc9a62 36%,#9a5a2a 70%,#55300f); color:#2e1806; animation-delay:-3.1s; }
+  @keyframes moeda { 0%,100% { transform:perspective(260px) rotateY(-32deg); } 50% { transform:perspective(260px) rotateY(32deg); } }
+
+  .quem { display:flex; align-items:center; gap:13px; min-width:0; position:relative; z-index:1; }
+  .av { width:40px; height:40px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:600; font-size:15px; letter-spacing:.5px; color:#fff; position:relative;
+    background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03)); box-shadow:inset 0 0 0 1.5px var(--c,#e9c46a), 0 0 0 3px rgba(0,0,0,.25); }
+  .nome { font-size:24px; font-weight:500; letter-spacing:.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.1; }
+  .p1 .nome { font-weight:600; }
+  .tag { color:var(--mut); font-size:12px; font-weight:500; letter-spacing:1.6px; text-transform:uppercase; white-space:nowrap; margin-top:2px; }
+
+  /* anel de progresso */
+  .meta { display:flex; align-items:center; gap:11px; position:relative; z-index:1; }
+  .anel { width:42px; height:42px; flex:none; transform:rotate(-90deg); }
+  .anel circle { fill:none; stroke-width:4; }
+  .anel .tr { stroke:rgba(255,255,255,.09); }
+  .anel .pr { stroke:url(#gOuro); stroke-linecap:round; stroke-dasharray:106.8; stroke-dashoffset:var(--o); animation:anel 1.5s cubic-bezier(.2,.8,.2,1) .5s both; }
+  .anel.ok .pr { stroke:var(--ok); }
+  @keyframes anel { from { stroke-dashoffset:106.8; } }
+  .mt small { display:block; font-size:10.5px; font-weight:500; letter-spacing:1.8px; text-transform:uppercase; color:var(--mut); line-height:1.2; }
+  .mt b { display:block; font-size:25px; font-weight:600; line-height:1.05; font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+  .mt.ok b { color:var(--ok); font-size:21px; letter-spacing:1px; }
+  .nd { color:var(--fraco); font-size:22px; font-weight:300; position:relative; z-index:1; }
+  .num { font-size:28px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; letter-spacing:-.4px; line-height:1; position:relative; z-index:1; }
+  .num small { display:block; font-size:10px; font-weight:500; color:var(--mut); letter-spacing:1.6px; margin-top:4px; }
+
+  .rk .lin { grid-template-columns:54px 340px minmax(0,1fr) 150px; column-gap:20px; }
+  .rk.pr .lin { grid-template-columns:54px 540px minmax(0,1fr) 140px; }
+  .rk.duas .corpo { display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(var(--r),minmax(0,1fr)); gap:6px 18px; }
+  .rk.duas .lin { grid-template-columns:44px minmax(0,1fr) 96px 74px; column-gap:12px; max-height:68px; border-radius:14px; }
+  .rk.duas .nome { font-size:21px; } .rk.duas .tag { font-size:10.5px; margin-top:1px; } .rk.duas .num { font-size:24px; } .rk.duas .num small { font-size:9px; margin-top:3px; }
+  .rk.duas .med { width:38px; height:38px; font-size:17px; } .rk.duas .av { width:36px; height:36px; font-size:13px; }
+  .bar { height:10px; background:rgba(255,255,255,.07); border-radius:6px; overflow:hidden; position:relative; z-index:1; }
+  .bar i { display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#8a6220,#e9c46a 70%,#fff1c4); transform-origin:left; animation:cresce 1.4s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(420ms + var(--k)*75ms); box-shadow:0 0 14px rgba(233,196,106,.45); }
+  @keyframes cresce { from { transform:scaleX(0); } }
+
+  /* ---------- pódio 3D ---------- */
+  .podio { flex:1; display:flex; align-items:flex-end; justify-content:center; gap:22px; position:relative; }
+  .podio::before { content:""; position:absolute; left:50%; bottom:0; width:760px; height:60px; margin-left:-380px; pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(233,196,106,.28),transparent 70%); filter:blur(6px); }
+  .raios { position:absolute; left:50%; bottom:120px; width:900px; height:900px; margin-left:-450px; border-radius:50%; opacity:.5; pointer-events:none;
+    background:repeating-conic-gradient(from 0deg,rgba(233,196,106,.10) 0deg 5deg,transparent 5deg 18deg); -webkit-mask-image:radial-gradient(closest-side,#000 0,transparent 72%); mask-image:radial-gradient(closest-side,#000 0,transparent 72%); animation:roda 60s linear infinite; }
+  @keyframes roda { to { transform:rotate(360deg); } }
+  .col { width:300px; display:flex; flex-direction:column; align-items:center; position:relative; animation:sobeCol .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--d); }
+  @keyframes sobeCol { from { opacity:0; transform:translateY(60px); } }
+  .trofeu { width:86px; height:86px; perspective:500px; margin-bottom:10px; animation:flutua 4s ease-in-out infinite; }
+  .trofeu .disco { width:100%; height:100%; border-radius:50%; display:grid; place-items:center; font-size:44px; color:#3b2a06; background:radial-gradient(circle at 30% 26%,#fff6d3,#f1cb68 36%,#bf8b2c 70%,#6e4b10);
+    box-shadow:inset 0 0 0 2px rgba(255,244,205,.6), inset 0 0 0 7px rgba(120,82,18,.3), inset 0 -8px 14px rgba(0,0,0,.35), 0 14px 30px rgba(0,0,0,.6), 0 0 50px rgba(233,196,106,.45); animation:giro 7s linear infinite; }
+  @keyframes giro { 0% { transform:rotateY(0); } 100% { transform:rotateY(360deg); } }
+  @keyframes flutua { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-9px); } }
+  .col .av { width:62px; height:62px; font-size:22px; }
+  .col .n { font-family:var(--serifa); font-size:31px; font-weight:700; margin-top:10px; line-height:1.1; text-align:center; }
+  .col .u { color:var(--mut); font-size:12px; font-weight:500; letter-spacing:2.4px; text-transform:uppercase; margin-top:5px; }
+  .col .val { font-size:20px; font-weight:500; margin-top:8px; color:var(--ouro); }
+  .bloco { width:100%; margin-top:14px; position:relative; transform-origin:50% 100%; animation:ergue 1s cubic-bezier(.2,.9,.2,1) both; animation-delay:calc(var(--d) + 150ms); }
+  @keyframes ergue { from { transform:scaleY(0); } }
+  .bloco .topo { height:26px; margin:0 0 -1px; background:linear-gradient(180deg,rgba(255,241,196,.42),rgba(233,196,106,.14)); transform:perspective(520px) rotateX(58deg); transform-origin:50% 100%; border-radius:6px 6px 0 0; }
+  .bloco .frente { height:var(--h); border:1px solid rgba(233,196,106,.28); border-bottom:none; background:linear-gradient(180deg,rgba(233,196,106,.16),rgba(233,196,106,.02) 86%); display:grid; place-items:start center; padding-top:8px; overflow:hidden; position:relative;
+    box-shadow:inset 0 1px 0 rgba(255,244,205,.3), inset 0 0 26px rgba(233,196,106,.06); }
+  .bloco .frente::before { content:""; position:absolute; top:0; left:0; right:0; height:40%; background:linear-gradient(180deg,rgba(255,244,205,.16),transparent); }
+  .bloco .frente b { font-family:var(--serifa); font-size:96px; font-weight:700; line-height:1; background:linear-gradient(180deg,var(--t1),var(--t2)); -webkit-background-clip:text; background-clip:text; color:transparent; opacity:.9; }
+  .c1 .bloco .frente { border-color:rgba(233,196,106,.5); background:linear-gradient(180deg,rgba(233,196,106,.26),rgba(233,196,106,.03) 85%); }
+  .c1 .bloco .topo { background:linear-gradient(180deg,rgba(255,241,196,.55),rgba(233,196,106,.25)); }
+  .c1 { --t1:#fff1c4; --t2:#b8862f; } .c2 { --t1:#ffffff; --t2:#7f8794; } .c3 { --t1:#ffd9b5; --t2:#8a4f24; }
+
+  .vazio { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; color:var(--mut); font-size:24px; font-weight:300; text-align:center; line-height:1.5; }
+  .vazio .ic { font-size:60px; color:var(--fraco); }
+
+  footer { display:flex; justify-content:space-between; align-items:center; color:var(--mut); font-size:12px; font-weight:400; letter-spacing:.6px; padding-top:9px; }
+  .pontos { display:flex; gap:6px; }
+  .pontos i { width:18px; height:3px; border-radius:2px; background:rgba(255,255,255,.12); overflow:hidden; }
+  .pontos i.on { width:44px; }
+  .pontos i.on::after { content:""; display:block; height:100%; background:var(--ouro); transform-origin:left; animation:cresce var(--troca) linear both; }
+  .antigo { color:var(--falta); font-weight:600; }
+
+  /* ---------- logo, fotos, realce por unidade ---------- */
+  .logo { height:34px; width:auto; filter:brightness(0) invert(1); opacity:.92; }
+  .av img { position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover; z-index:1; }
+  .uni .kpi .ki { color:var(--uc); background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.14); }
+  .uni .corpo .lin { border-left:3px solid transparent; }
+  .uni .corpo .lin.p1 { border-left-color:var(--uc); }
+  .uni .cab .ic { color:var(--uc); }
+  .dodia { flex:none; display:inline-flex; align-items:center; gap:5px; margin-left:12px; padding:3px 10px 3px 8px; border-radius:20px; font-size:12px; font-weight:600; letter-spacing:.3px;
+    color:#1c1507; background:linear-gradient(100deg,#ffe9a8,#e9c46a); box-shadow:0 2px 8px rgba(233,196,106,.3); white-space:nowrap; }
+  .dodia .ic { font-size:13px; color:#1c1507; }
+
+  .podio.mini .frente b { font-size:56px; } .podio.mini .trofeu { width:62px; height:62px; margin-bottom:6px; } .podio.mini .trofeu .disco { font-size:30px; }
+  /* meta geral da loja */
+  .metaloja { display:flex; align-items:center; gap:16px; margin-bottom:10px; padding:9px 18px; border-radius:14px; background:var(--vidro); border:1px solid var(--borda); border-left:3px solid var(--uc,#e9c46a);
+    animation:entra .6s cubic-bezier(.2,.8,.2,1) both; animation-delay:.25s; }
+  .metaloja .ml { font-size:12px; font-weight:500; letter-spacing:1.8px; text-transform:uppercase; color:var(--mut); white-space:nowrap; display:flex; align-items:center; gap:8px; }
+  .metaloja .ml .ic { font-size:17px; color:var(--uc,#e9c46a); }
+  .metaloja .mb { flex:1; height:12px; border-radius:7px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .metaloja .mb i { display:block; height:100%; border-radius:7px; background:linear-gradient(90deg,#8a6220,#e9c46a 70%,#fff1c4); transform-origin:left; animation:cresce 1.4s cubic-bezier(.2,.8,.2,1) .4s both; box-shadow:0 0 14px rgba(233,196,106,.45); }
+  .metaloja.ok .mb i { background:linear-gradient(90deg,#2f8f57,#7fe3a1); box-shadow:0 0 14px rgba(127,227,161,.4); }
+  .metaloja .mp { font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .metaloja .mf { font-size:15px; font-weight:500; color:var(--txt); white-space:nowrap; }
+  .metaloja .mf b { color:var(--falta); font-weight:600; } .metaloja.ok .mf b { color:var(--ok); }
+  .metaloja .mf small { color:var(--mut); font-size:13px; margin-left:10px; }
+  .umeta { margin-top:10px; font-size:14px; font-weight:500; position:relative; z-index:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .umeta b { color:var(--falta); } .umeta.ok b { color:var(--ok); }
+  /* ritmo, sobe e desce, recado, equipe, modo leve */
+  .num small.rit { color:var(--ouro); letter-spacing:1.2px; margin-top:3px; }
+  .sobe, .desce { margin-left:9px; font-weight:700; letter-spacing:.4px; }
+  .sobe { color:var(--ok); } .desce { color:var(--falta); }
+  #recado { margin-top:8px; padding:8px 18px; border-radius:12px; display:flex; align-items:center; gap:12px; font-size:19px; font-weight:500; color:#1c1507;
+    background:linear-gradient(100deg,#ffe9a8,#e9c46a 60%,#d7a94a); box-shadow:0 4px 18px rgba(233,196,106,.25); white-space:nowrap; overflow:hidden; }
+  #recado[hidden] { display:none; }
+  #recado .ic { font-size:22px; flex:none; } #recado span { overflow:hidden; text-overflow:ellipsis; }
+  .eq { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .eq.comqr { grid-template-columns:repeat(3,1fr) 290px; }
+  .eqc { background:var(--vidro); border:1px solid var(--borda); border-top:3px solid var(--uc,#e9c46a); border-radius:20px; padding:20px 20px 14px; display:flex; flex-direction:column; min-height:0;
+    animation:entra .6s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--k)*110ms); }
+  .eqt { font-family:var(--serifa); font-size:27px; font-weight:700; margin-bottom:14px; }
+  .eqg { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px 8px; align-content:start; }
+  .eqp { display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center; min-width:0; }
+  .eqp .av { width:66px; height:66px; font-size:22px; }
+  .eqp span:last-child { font-size:14.5px; font-weight:500; line-height:1.15; max-width:100%; }
+  .eqqr { align-items:center; text-align:center; }
+  #qr { background:#fff; padding:14px; border-radius:16px; margin-top:6px; }
+  .leve .luz, .leve #poeira, .leve .raios, .leve .trama { display:none; }
+  .leve *, .leve *::before, .leve *::after { animation:none !important; transition:none !important; }
+
+  /* transição suave entre telas */
+  #conteudo.troca { opacity:0; transform:translateY(8px); }
+  #conteudo { transition:opacity .45s ease, transform .45s ease; }
+
+  /* comparativo entre unidades */
+  .comp { flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; min-height:0; }
+  .ucard { background:var(--vidro); border:1px solid var(--borda); border-top:3px solid var(--uc); border-radius:20px; padding:24px 24px 20px; display:flex; flex-direction:column;
+    animation:entra .6s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--k)*110ms); position:relative; overflow:hidden; }
+  .ucard::after { content:""; position:absolute; top:-40%; left:-20%; width:70%; height:120%; background:radial-gradient(closest-side,color-mix(in srgb,var(--uc) 22%,transparent),transparent); pointer-events:none; }
+  .ucab { display:flex; align-items:center; gap:12px; position:relative; z-index:1; }
+  .upos { width:34px; height:34px; flex:none; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:17px; color:#15110a; background:var(--uc); }
+  .uname { font-family:var(--serifa); font-size:28px; font-weight:700; line-height:1.1; }
+  .ubig { margin:18px 0 10px; position:relative; z-index:1; }
+  .ubig span { font-size:68px; font-weight:600; line-height:1; letter-spacing:-2px; font-variant-numeric:tabular-nums; }
+  .ubig small { display:block; color:var(--mut); font-size:12px; font-weight:500; letter-spacing:1.6px; text-transform:uppercase; margin-top:6px; }
+  .ubar { height:10px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden; position:relative; z-index:1; }
+  .ubar i { display:block; height:100%; border-radius:6px; background:var(--uc); background:linear-gradient(90deg,color-mix(in srgb,var(--uc) 55%,#6b4e18),var(--uc)); box-shadow:0 0 14px rgba(233,196,106,.35); transform-origin:left; animation:cresce 1.3s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(300ms + var(--k)*110ms); }
+  .umet { display:grid; grid-template-columns:1fr 1fr; gap:14px 10px; margin:20px 0; position:relative; z-index:1; }
+  .umet b { font-size:30px; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
+  .umet small { display:block; color:var(--mut); font-size:11px; font-weight:500; letter-spacing:1.4px; text-transform:uppercase; margin-top:4px; }
+  .ulider { margin-top:auto; display:flex; align-items:center; gap:12px; padding-top:16px; border-top:1px solid var(--borda); position:relative; z-index:1; }
+  .ulider small { color:var(--mut); font-size:11px; font-weight:500; letter-spacing:1.4px; text-transform:uppercase; }
+  .ulider b { display:block; font-size:19px; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
+  .ulider > div { min-width:0; }
+  .ulider .ulidn { margin-left:auto; font-size:26px; font-weight:600; color:var(--uc); font-variant-numeric:tabular-nums; }
+
+  /* ---------- pódio do mês (novo): fotos grandes, ouro, prata e bronze, quem está na cola ---------- */
+  .pd2 { flex:1; min-height:0; display:flex; flex-direction:column; }
+  .palc { flex:1; min-height:0; display:flex; align-items:flex-end; justify-content:center; gap:20px; position:relative; }
+  .palc .foco { position:absolute; left:50%; top:-60px; width:760px; height:600px; margin-left:-380px; pointer-events:none;
+    background:radial-gradient(ellipse 46% 58% at 50% 34%,rgba(255,236,170,.24),rgba(233,196,106,.07) 55%,transparent 72%); animation:pulsa 5s ease-in-out infinite; }
+  @keyframes pulsa { 50% { opacity:.6; } }
+  .palc .raios { bottom:60px; opacity:.38; }
+  .pc { width:330px; display:flex; flex-direction:column; align-items:center; position:relative; animation:sobeCol .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--d); }
+  .pc1 { --m:#e9c46a; --mg:rgba(233,196,106,.6); --mb:rgba(233,196,106,.6); --mf:rgba(233,196,106,.3); --t1:#fff1c4; --t2:#b8862f; --s:128px; --h:138px; width:360px; }
+  .pc2 { --m:#cfd5de; --mg:rgba(207,213,222,.3); --mb:rgba(207,213,222,.38); --mf:rgba(207,213,222,.17); --t1:#ffffff; --t2:#7f8794; --s:104px; --h:100px; }
+  .pc3 { --m:#d99a66; --mg:rgba(217,154,102,.3); --mb:rgba(217,154,102,.4); --mf:rgba(217,154,102,.17); --t1:#ffd9b5; --t2:#8a4f24; --s:96px; --h:72px; }
+  .pc .cr { font-size:40px; line-height:1; color:#f1cb68; filter:drop-shadow(0 0 12px rgba(233,196,106,.8)); margin-bottom:2px; animation:flutua 3.5s ease-in-out infinite; }
+  .pc .foto { position:relative; }
+  .pc .av { width:var(--s); height:var(--s); font-size:calc(var(--s)*.34); background:linear-gradient(145deg,#2a2620,#131210);
+    box-shadow:0 0 0 4px var(--m), 0 0 0 9px rgba(0,0,0,.5), 0 0 46px var(--mg), 0 14px 30px rgba(0,0,0,.6); }
+  .pc .foto .med { position:absolute; right:-6px; bottom:-4px; width:40px; height:40px; font-size:19px; z-index:2; animation:none; }
+  .pc .n { font-family:var(--serifa); font-size:29px; font-weight:700; margin-top:14px; line-height:1.1; text-align:center; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pc1 .n { font-size:38px; background:linear-gradient(100deg,#e9c46a,#fff1c4 45%,#e9c46a 60%,#b8862f); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:brilho 6s linear infinite; padding:0 4px; }
+  .pc .u { color:var(--mut); font-size:12px; font-weight:500; letter-spacing:2.6px; text-transform:uppercase; margin-top:4px; }
+  .pc .v { margin-top:9px; padding:5px 16px; border-radius:20px; font-size:17px; font-weight:600; color:var(--m); border:1px solid var(--mb); background:rgba(0,0,0,.25); white-space:nowrap; }
+  .pc1 .v { font-size:19px; color:#1c1507; border-color:transparent; background:linear-gradient(100deg,#ffe9a8,#e9c46a 60%,#d7a94a); box-shadow:0 4px 20px rgba(233,196,106,.35); }
+  .pc .bl { width:100%; height:var(--h); margin-top:14px; border-radius:16px 16px 0 0; border:1px solid var(--mb); border-bottom:none; position:relative; overflow:hidden; display:grid; place-items:center;
+    background:linear-gradient(180deg,var(--mf),rgba(255,255,255,.015) 92%); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 30px rgba(255,255,255,.03);
+    transform-origin:50% 100%; animation:ergue 1s cubic-bezier(.2,.9,.2,1) both; animation-delay:calc(var(--d) + 150ms); }
+  .pc .bl b { font-family:var(--serifa); font-weight:700; line-height:1; font-size:calc(var(--h)*.62); background:linear-gradient(180deg,var(--t1),var(--t2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .pc1 .bl::after { content:""; position:absolute; top:0; bottom:0; left:0; width:120px; background:linear-gradient(100deg,transparent,rgba(255,244,205,.28),transparent); transform:translateX(-160px) skewX(-18deg); animation:varre2 4.5s ease-in-out 1.6s infinite; }
+  @keyframes varre2 { 0% { transform:translateX(-160px) skewX(-18deg); } 45%,100% { transform:translateX(420px) skewX(-18deg); } }
+  .cola { display:flex; align-items:center; gap:12px; margin-top:10px; }
+  .colat { color:var(--ouro); font-size:11.5px; font-weight:600; letter-spacing:2.4px; text-transform:uppercase; white-space:nowrap; padding-right:4px; }
+  .coli { flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:7px 14px; border-radius:14px; background:var(--vidro); border:1px solid var(--borda); animation:entra .55s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(900ms + var(--k)*90ms); }
+  .coli b { color:var(--mut); font-size:15px; font-weight:600; }
+  .coli .av { width:32px; height:32px; font-size:12px; }
+  .coli .cn { flex:1; min-width:0; font-size:17px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .coli .cv { font-size:16px; font-weight:600; color:var(--ouro); white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+  /* destaques da semana, combo, contagem regressiva, aviso de dados antigos */
+  .dst { flex:1; min-height:0; display:grid; grid-template-columns:repeat(var(--c),1fr); gap:16px; align-content:stretch; }
+  .dsc { background:var(--vidro); border:1px solid var(--borda); border-top:3px solid var(--c1,#e9c46a); border-radius:20px; padding:18px 22px; display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:0; min-width:0;
+    animation:entra .6s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--k)*100ms); }
+  .dsr { display:flex; align-items:center; gap:10px; color:var(--ouro); font-size:13px; font-weight:600; letter-spacing:2.4px; text-transform:uppercase; }
+  .dsr .ic { font-size:20px; }
+  .dsq { display:flex; align-items:center; gap:16px; min-width:0; }
+  .dsq .av { width:74px; height:74px; font-size:25px; }
+  .dsq .n { font-family:var(--serifa); font-size:30px; font-weight:700; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dsq .u { color:var(--mut); font-size:12px; font-weight:500; letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
+  .dsv { font-size:19px; font-weight:500; color:var(--txt); }
+  .bar.alvo { overflow:visible; }
+  .bar.alvo i { max-width:100%; }
+  .bar.alvo u { position:absolute; top:-7px; bottom:-7px; width:2px; background:var(--ok); border-radius:1px; box-shadow:0 0 8px rgba(127,227,161,.6); }
+  .num.ok { color:var(--ok); }
+  .num.neg { color:var(--falta); }
+  .bar.neg i { background:linear-gradient(90deg,#7a2a2a,#e07a6a); box-shadow:0 0 12px rgba(224,122,106,.35); }
+  .resta { color:var(--txt); letter-spacing:2px; padding:3px 10px; border-radius:20px; border:1px solid var(--borda); font-size:11.5px; white-space:nowrap; }
+  .resta.reta { color:#1c1507; border-color:transparent; background:linear-gradient(100deg,#ffe9a8,#e9c46a); font-weight:600; }
+  .velho { color:var(--falta); letter-spacing:1.5px; padding:3px 10px; border-radius:20px; border:1px solid rgba(242,154,107,.45); font-size:11.5px; white-space:nowrap; font-weight:600; }
+  .marca #extra { display:flex; gap:8px; order:2; flex:none; }
+  .marca > span:first-child { white-space:nowrap; flex:none; }
+  .marca::after { flex:0 1 120px; min-width:0; width:auto; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::after { animation-duration:.01s !important; animation-iteration-count:1 !important; } }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="luz a"></div><div class="luz b"></div><div class="luz c"></div><div class="trama"></div><div id="poeira"></div>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset="1" stop-color="#c8963a"/></linearGradient></defs></svg>
+  <div id="cena">
+    <header>
+      <div class="emblema"><img class="logotopo" src="logo.png" alt="Lucas Barbearia" onerror="this.style.display='none'"></div>
+      <div class="tit"><div class="marca"><span>Lucas Barbearia · Campeonato do mês</span><span id="extra"></span></div><h1 id="titulo">Carregando…</h1></div>
+      <div class="hora"><b id="relogio"></b><span id="sub"></span></div>
+    </header>
+    <div class="fio"></div>
+    <main id="conteudo"></main>
+    <div id="recado" hidden></div>
+    <footer><span id="rodape"></span><span class="pontos" id="pontos"></span><span id="atual"></span></footer>
+  </div>
+</div>
+<script>
+// Página da TV. Lê dados.json (sem valores em reais) e mostra uma tela.
+// ?tela=zona-sul | santa-monica | tubalina | comparativo | ranking | fidelizacao | podio | evolucao | produtos (sem parâmetro: alterna sozinha)
+const TROCA = 20000, RELER = 60000;
+document.documentElement.style.setProperty('--troca', TROCA + 'ms');
+const IC = {
+  tesoura: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+  trofeu: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  coroa: '<path d="m2 5 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 21h14"/>',
+  alvo: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  agenda: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  caixa: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  fogo: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  pessoas: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  sobe: '<path d="m22 7-8.5 8.500-5-5L2 17"/><path d="M16 7h6v6"/>',
+  megafone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  coracao: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = id => document.getElementById(id);
+const fixa = new URLSearchParams(location.search).get('tela');
+let D = null, telas = [], i = 0, assinatura = '';
+
+function ajustar() {
+  const k = Math.min(innerWidth / 1280, innerHeight / 720), p = $('palco');
+  p.style.transform = `scale(${k})`; p.style.left = (innerWidth - 1280 * k) / 2 + 'px'; p.style.top = (innerHeight - 720 * k) / 2 + 'px';
+}
+addEventListener('resize', ajustar); ajustar();
+
+// poeira dourada: 14 pontos, posições fixas (sem sorteio a cada quadro)
+$('poeira').innerHTML = Array.from({ length: 14 }, (_, k) => {
+  const x = (k * 97 + 40) % 1240, s = 2 + (k % 3), d = 13 + (k * 7) % 12, a = -((k * 3.7) % d);
+  return `<i class="po" style="left:${x}px;width:${s}px;height:${s}px;--dx:${(k % 2 ? 1 : -1) * (20 + k * 4)}px;animation-duration:${d}s;animation-delay:${a.toFixed(1)}s"></i>`;
+}).join('');
+
+const iniciais = n => n.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+const avatar = p => `<span class="av" style="--c:${esc(p.cor || '#e9c46a')}">${p.id ? `<img src="fotos/${esc(p.id)}.png" alt="" loading="lazy" onerror="this.remove()">` : ''}${esc(iniciais(p.nome))}</span>`;
+const medalha = k => k < 3 ? `<span class="med m m${k + 1}">${k + 1}</span>` : `<span class="med n">${k + 1}</span>`;
+const conta = (n, cls) => `<b${cls ? ` class="${cls}"` : ''} data-n="${n}">0</b>`;
+// Ordem do ranking: % da meta do mês quando houver meta; senão, número de atendimentos.
+// sobe e desce: posição de agora contra o fim do dia anterior
+const seta = p => !p.delta ? '' : p.delta > 0 ? `<span class="sobe">▲ ${p.delta}</span>` : `<span class="desce">▼ ${-p.delta}</span>`;
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const LEVE = new URLSearchParams(location.search).get('leve') === '1';
+if (LEVE) document.documentElement.classList.add('leve');
+const ordenar = l => { const m = l.filter(p => p.pMes !== null && p.pMes !== undefined).length >= 3; return l.slice().sort((a, b) => (m ? (b.pMes ?? -1) - (a.pMes ?? -1) : 0) || b.atend - a.atend); };
+
+function meta(p) {
+  if (p === null || p === undefined) return '<div class="nd">—</div>';
+  const ok = p >= 100, o = (106.8 * (1 - Math.min(p, 100) / 100)).toFixed(1);
+  const anel = `<svg class="anel${ok ? ' ok' : ''}" viewBox="0 0 42 42"><circle class="tr" cx="21" cy="21" r="17"/><circle class="pr" cx="21" cy="21" r="17" style="--o:${o}"/></svg>`;
+  return ok ? `<div class="meta">${anel}<div class="mt ok"><small>${p}%</small><b>BATEU</b></div></div>`
+            : `<div class="meta">${anel}<div class="mt"><small>falta</small><b><span data-n="${100 - p}">0</span>%</b></div></div>`;
+}
+function falta(n, aprox) {
+  if (n === null || n === undefined) return '<div class="nd">—</div>';
+  if (n <= 0) return '<div class="mt ok" style="position:relative;z-index:1"><small>meta</small><b>BATEU</b></div>';
+  return `<div class="mt" style="position:relative;z-index:1"><small>${n === 1 ? 'falta' : 'faltam'}</small><b>${aprox ? '≈ ' : ''}<span data-n="${n}">0</span></b></div>`;
+}
+const tem = v => v !== null && v !== undefined;
+// Meta de um serviço (sobrancelha, limpeza de pele...): percentual feito e quantos faltam.
+function servC(v, curto) {
+  if (!v) return '<div class="nd">—</div>';
+  const [q, m] = v, f = Math.max(0, m - q);
+  if (!f) return `<div class="mt ok" style="position:relative;z-index:1"><small>${q}/${m}</small><b>BATEU</b></div>`;
+  return `<div class="mt" style="position:relative;z-index:1"><small>${Math.round(q / m * 100)}%${curto ? '' : ' · ' + (f === 1 ? 'falta' : 'faltam')}</small><b><span data-n="${f}">0</span></b></div>`;
+}
+// nome curto do serviço para o cabeçalho quando há muitas colunas
+const servCurto = n => String(n).replace(/\s*\(.*\)\s*/g, '').replace(/Higieniza[çc][ãa]o/i, 'Hig.').replace(/^Limpeza de /i, 'Limpeza ').replace(/ e pedicure/i, '/pedic.');
+// Tela de metas de serviços da unidade: uma coluna para cada serviço que tem meta.
+function servUnidade(u) { return (D.servicos || []).filter(s => u.profs.some(p => p.serv && p.serv[s.id])); }
+function telaServicos(u) {
+  // quanto mais serviços com meta, mais estreitas as colunas (cabe até 12 numa TV 1280x720)
+  const S = servUnidade(u), l = ordenar(u.profs), n = S.length, curto = n > 6, w = n <= 6 ? '132px' : n <= 8 ? '100px' : '78px';
+  const grid = `grid-template-columns:46px minmax(170px,1fr) ${S.map(() => w).join(' ')};gap:6px`;
+  const linhas = l.map((p, k) => `<div class="lin${k === 0 ? ' p1' : ''}" style="--k:${k};${grid}">
+    ${medalha(k)}<div class="quem">${avatar(p)}<span class="nome">${esc(p.nome)}</span></div>
+    ${S.map(s => servC(p.serv && p.serv[s.id], curto)).join('')}</div>`).join('');
+  return { icone: 'alvo', titulo: `Metas de serviços <em>${esc(u.nome)}</em>`, sub: S.length + (S.length === 1 ? ' serviço' : ' serviços') + ' com meta', rodape: 'Número grande: quantos faltam para a meta do mês · % já feito · conta os serviços finalizados na AppBarber',
+    html: `<div class="grade uni${l.length > 7 ? ' dz' : ''}" style="--uc:${esc(u.cor || '#e9c46a')}"><div class="lin cab" style="${grid}"><span></span><span>${ic('pessoas')}Profissional</span>${S.map(s => { const m = (u.profs.find(p => p.serv && p.serv[s.id]) || {}).serv[s.id][1];
+      return `<span style="display:block;white-space:normal;line-height:1.2;overflow-wrap:anywhere;${curto ? 'letter-spacing:0;font-size:.82em' : ''}">${esc(curto ? servCurto(s.nome) : s.nome)}<br><b style="color:var(--ouro,#e9c46a)">meta ${m}</b></span>`; }).join('')}</div>
+      <div class="corpo">${linhas}</div></div>` };
+}
+const kpi = (k, i, v, suf, t, cls) => `<div class="kpi${cls ? ' ' + cls : ''}" style="--k:${k}"><span class="ki">${ic(i)}</span><span class="kv">${tem(v) ? `<span data-n="${v}">0</span>${suf}` : '—'}</span><span class="kl">${t}</span></div>`;
+const rotFid = t => t + (D.metaFid ? '<br>meta ' + D.metaFid + '%' : '');
+// Fidelização do profissional: dos clientes do mês, quantos já tinham vindo com ele.
+function fidel(p) {
+  if (!tem(p.fid)) return '<div class="nd">—</div>';
+  return `<div class="mt fidc${D.metaFid && p.fid >= D.metaFid ? ' ok' : ''}"><small>voltaram</small><b style="font-size:25px;letter-spacing:-.3px"><span data-n="${p.fid}">0</span>%</b></div>`;
+}
+// Meta geral da loja: percentual atingido e quanto falta (sem valores em reais).
+function metaLoja(u) {
+  if (!tem(u.pMeta)) return '';
+  const ok = u.pMeta >= 100, falta = Math.max(0, 100 - u.pMeta);
+  return `<div class="metaloja${ok ? ' ok' : ''}" style="--uc:${esc(u.cor || '#e9c46a')}"><span class="ml">${ic('alvo')}Meta da loja</span><div class="mb"><i style="width:${Math.max(2, Math.min(100, u.pMeta))}%"></i></div>
+    <span class="mp"><span data-n="${u.pMeta}">0</span>%</span><span class="mf">${ok ? '<b>META BATIDA</b>' : `<b>falta ${falta}%</b>${tem(u.faltaAtend) && u.faltaAtend > 0 ? ` · ≈ ${u.faltaAtend} atendimentos` : ''}`}${tem(u.projMeta) && !ok ? `<small>no ritmo atual fecha em ${u.projMeta}%</small>` : ''}</span></div>`;
+}
+function telaUnidade(u) {
+  // u.oc: soma de quem saiu da barbearia (o nome não aparece, mas conta no total da loja)
+  const oc = u.oc || { atend: 0, hoje: 0, combos: 0 };
+  const l = ordenar(u.profs), hoje = l.reduce((s, p) => s + p.atendHoje, 0) + oc.hoje, mes = l.reduce((s, p) => s + p.atend, 0) + oc.atend;
+  const combo = mes ? Math.round((l.reduce((s, p) => s + p.combo * p.atend, 0) + oc.combos * 100) / mes) : 0;
+  const doDia = l.filter(p => p.atendHoje > 0).sort((a, b) => b.atendHoje - a.atendHoje)[0];
+  // só entram as colunas que têm dado para alguém; as outras somem até os dados chegarem.
+  const cols = [
+    { w: '150px', head: `${ic('sol')}Meta do dia`, cel: p => meta(p.pDia), on: l.some(p => tem(p.pDia)) },
+    { w: '150px', head: `${ic('agenda')}Meta do mês`, cel: p => meta(p.pMes), on: l.some(p => tem(p.pMes)) },
+    { w: '128px', head: `${ic('caixa')}${D.produtoFoco ? esc(D.produtoFoco) : 'Produtos'}`, cel: p => falta(p.prodFaltam), on: l.some(p => tem(p.prodFaltam)) },
+    { w: '128px', head: `${ic('tesoura')}Serviços`, cel: p => falta(p.servFaltam, true), on: l.some(p => tem(p.servFaltam)) },
+    { w: '150px', head: `${ic('coracao')}Fidelização`, cel: p => fidel(p), on: l.some(p => tem(p.fid)) }
+  ].filter(c => c.on);
+  const grid = `grid-template-columns:54px minmax(0,1fr) ${cols.map(c => c.w).join(' ')} 112px`;
+  const selo = p => (p === doDia || p.recHoje) ? `<span class="dodia">${ic(p.recHoje ? 'trofeu' : 'sol')}${p === doDia ? `<span data-n="${p.atendHoje}">0</span> hoje` : ''}${p.recHoje ? (p === doDia ? ' · ' : '') + 'recorde' : ''}</span>` : '';
+  const linhas = l.map((p, k) => `<div class="lin${k === 0 ? ' p1' : ''}" style="--k:${k};${grid}">
+    ${medalha(k)}<div class="quem">${avatar(p)}<span class="nome">${esc(p.nome)}</span>${selo(p)}</div>
+    ${cols.map(c => c.cel(p)).join('')}
+    <div class="num"><span data-n="${p.atend}">0</span><small>NO MÊS</small>${tem(p.proj) ? `<small class="rit">RITMO <span data-n="${p.proj}">0</span></small>` : ''}</div></div>`).join('');
+  return { icone: 'alvo', titulo: `<em>${esc(u.nome)}</em>`, sub: l.length + ' profissionais', rodape: 'Fidelização: clientes do mês que já tinham vindo com o mesmo profissional',
+    html: `<div class="kpis uni${tem(u.fid) && tem(u.pDiaLoja) ? ' k5' : ''}" style="--uc:${esc(u.cor || '#e9c46a')}">${kpi(0, 'sol', hoje, '', 'Atendimentos<br>hoje')}${kpi(1, 'tesoura', mes, '', 'Atendimentos<br>no mês')}${kpi(2, 'fogo', combo, '%', 'Combos' + (D.comboMeta ? '<br>meta ' + D.comboMeta + '%' : ''))}${tem(u.fid) ? kpi(3, 'coracao', u.fid, '%', rotFid('Fidelização'), 'fd') : ''}${tem(u.pDiaLoja) ? kpi(4, 'alvo', u.pDiaLoja, '%', 'Meta do dia<br>da loja') : ''}</div>${metaLoja(u)}
+      <div class="grade uni${l.length > 7 ? ' dz' : ''}" style="--uc:${esc(u.cor || '#e9c46a')}"><div class="lin cab" style="${grid}"><span></span><span>${ic('pessoas')}Profissional</span>${cols.map(c => `<span>${c.head}</span>`).join('')}<span style="justify-content:flex-end">Atend.</span></div>
+      <div class="corpo">${linhas}</div></div>` };
+}
+function telaFidelizacao() {
+  const l = todos().filter(p => tem(p.fid)).sort((a, b) => b.fid - a.fid || b.fidCli - a.fidCli).slice(0, 24), duas = l.length > 8;
+  if (!l.length) return { icone: 'coracao', titulo: 'Fidelização <em>de clientes</em>', sub: '', html: `<div class="vazio">${ic('coracao')}A fidelização aparece depois da próxima leitura do sistema.</div>` };
+  const us = (D.unidades || []);
+  return { icone: 'coracao', titulo: 'Fidelização <em>de clientes</em>', sub: l.length + ' profissionais', rodape: 'Clientes do mês que já tinham vindo com o mesmo profissional neste mês ou no anterior',
+    html: `<div class="kpis">${kpi(0, 'coracao', D.fid, '%', rotFid('Geral'), 'fd')}${us.map((u, k) => kpi(k + 1, 'pessoas', u.fid, '%', esc(u.nome))).join('')}</div>
+      <div class="grade rk fz${duas ? ' duas' : ''}"><div class="corpo" style="--r:${Math.ceil(l.length / 2)}">${l.map((p, k) => `<div class="lin${k === 0 ? ' p1' : ''}" style="--k:${k}">${medalha(k)}
+      <div class="quem">${avatar(p)}<div style="min-width:0"><div class="nome">${esc(p.nome)}</div><div class="tag">${esc(p.unidade)}</div></div></div>
+      <div class="bar"><i style="width:${Math.max(4, p.fid)}%"></i></div>
+      <div class="num"><span data-n="${p.fid}">0</span>%<small>VOLTARAM</small></div></div>`).join('')}</div></div>` };
+}
+const todos = () => (D.unidades || []).flatMap(u => u.profs);
+const criterio = l => l.filter(p => p.pMes !== null && p.pMes !== undefined).length >= 3;
+// Ranking geral: quando alguma loja ainda não tem o mês inteiro carregado, vale a média por dia (comparação justa).
+const porMedia = () => !!D.parcial && todos().some(p => tem(p.media));
+const ordGeral = l => porMedia() ? l.slice().sort((a, b) => (b.media ?? -1) - (a.media ?? -1) || b.atend - a.atend) : ordenar(l);
+const virg = v => String(v).replace('.', ',');
+function telaRanking() {
+  const all = todos(), med = porMedia(), porMeta = !med && criterio(all), l = ordGeral(all).slice(0, 24), duas = l.length > 8;
+  if (!l.length) return { icone: 'trofeu', titulo: 'Ranking <em>geral</em>', sub: '', html: `<div class="vazio">${ic('trofeu')}O ranking aparece com os primeiros atendimentos do mês.</div>` };
+  const val = p => med ? (p.media ?? 0) : porMeta ? (p.pMes ?? 0) : p.atend, max = Math.max(...l.map(val), 1);
+  return { icone: 'trofeu', titulo: 'Ranking <em>geral</em>', sub: l.length + ' profissionais' + (tem(D.fid) ? ' · fidelização geral ' + D.fid + '%' : ''), rodape: med ? 'Ordem: média de atendimentos por dia trabalhado' : porMeta ? 'Ordem: percentual da meta do mês' : 'Ordem: atendimentos no mês',
+    html: `<div class="grade rk${duas ? ' duas' : ''}"><div class="corpo" style="--r:${Math.ceil(l.length / 2)}">${l.map((p, k) => `<div class="lin${k === 0 ? ' p1' : ''}" style="--k:${k}">${medalha(k)}
+      <div class="quem">${avatar(p)}<div style="min-width:0"><div class="nome">${esc(p.nome)}</div><div class="tag">${esc(p.unidade)}${seta(p)}</div></div></div>
+      <div class="bar"><i style="width:${Math.max(4, Math.round(val(p) / max * 100))}%"></i></div>
+      <div class="num">${med ? virg(val(p)) : `<span data-n="${val(p)}">0</span>`}${porMeta ? '%' : ''}<small>${med ? 'POR DIA' : porMeta ? 'DA META' : 'ATENDIMENTOS'}</small></div></div>`).join('')}</div></div>` };
+}
+// Destaques da semana (calculados pelo gerador): dão vez a quem não lidera em volume.
+function telaDestaques() {
+  const l = (D.destaques || []).slice(0, 6);
+  if (!l.length) return { titulo: 'Destaques <em>da semana</em>', sub: '', html: `<div class="vazio">${ic('fogo')}Os destaques aparecem com os atendimentos da semana.</div>` };
+  return { titulo: 'Destaques <em>da semana</em>', sub: 'Últimos 7 dias', rodape: 'Cada destaque premia um ponto forte diferente',
+    html: `<div class="dst" style="--c:${l.length <= 4 ? 2 : 3}">${l.map((x, k) => `<div class="dsc" style="--k:${k};--c1:${esc(x.cor || '#e9c46a')}">
+      <div class="dsr">${ic(IC[x.icone] ? x.icone : 'trofeu')}${esc(x.rotulo)}</div>
+      <div class="dsq">${avatar(x)}<div style="min-width:0"><div class="n">${esc(x.nome)}</div><div class="u">${esc(x.unidade)}</div></div></div>
+      <div class="dsv">${esc(x.valor)}</div></div>`).join('')}</div>` };
+}
+// Combos: quem mais vende serviço ou produto junto com o corte, com a linha da meta.
+function telaCombo() {
+  const min = D.parcial ? 5 : 20, m = D.comboMeta || 0;
+  const l = todos().filter(p => p.atend >= min).sort((a, b) => b.combo - a.combo || b.atend - a.atend).slice(0, 24), duas = l.length > 8;
+  if (!l.length) return { titulo: 'Combos <em>do mês</em>', sub: '', html: `<div class="vazio">${ic('caixa')}O ranking de combos aparece com mais atendimentos no mês.</div>` };
+  const max = Math.max(m, ...l.map(p => p.combo), 1);
+  return { titulo: 'Combos <em>do mês</em>', sub: m ? 'Meta: ' + m + '% dos atendimentos' : l.length + ' profissionais', rodape: 'Combo: atendimento com serviço adicional ou produto' + (m ? ' · a linha verde marca a meta' : ''),
+    html: `<div class="grade rk${duas ? ' duas' : ''}"><div class="corpo" style="--r:${Math.ceil(l.length / 2)}">${l.map((p, k) => `<div class="lin${k === 0 ? ' p1' : ''}" style="--k:${k}">${medalha(k)}
+      <div class="quem">${avatar(p)}<div style="min-width:0"><div class="nome">${esc(p.nome)}</div><div class="tag">${esc(p.unidade)}</div></div></div>
+      <div class="bar alvo"><i style="width:${Math.max(3, Math.round(p.combo / max * 100))}%"></i>${m ? `<u style="left:${Math.round(m / max * 100)}%"></u>` : ''}</div>
+      <div class="num${m && p.combo >= m ? ' ok' : ''}"><span data-n="${p.combo}">0</span>%<small>${m && p.combo >= m ? 'BATEU A META' : 'COMBOS'}</small></div></div>`).join('')}</div></div>` };
+}
+function telaPodio() {
+  const all = todos(), med = porMedia(), porMeta = !med && criterio(all), p = ordGeral(all).filter(x => x.atend > 0 || x.pMes).slice(0, 3);
+  if (p.length < 3) return { icone: 'coroa', titulo: 'Pódio <em>do mês</em>', sub: '', html: `<div class="vazio">${ic('coroa')}O pódio aparece quando houver<br>três profissionais com atendimentos.</div>` };
+  const val = x => med ? virg(x.media) + ' atendimentos por dia' : porMeta ? x.pMes + '% da meta' : x.atend + ' atendimentos';
+  const curto = x => med ? virg(x.media) + ' por dia' : porMeta ? x.pMes + '%' : String(x.atend);
+  const col = (x, pos, d) => `<div class="pc pc${pos}" style="--d:${d}ms">${pos === 1 ? `<div class="cr">${ic('coroa')}</div>` : ''}
+    <div class="foto">${avatar(x)}<span class="med m m${pos}">${pos}</span></div>
+    <div class="n">${esc(x.nome)}</div><div class="u">${esc(x.unidade)}</div><div class="v">${val(x)}</div>
+    <div class="bl"><b>${pos}</b></div></div>`;
+  // logo atrás do pódio: 4º, 5º e 6º, para mostrar quem está na cola (some quando há recado, para caber)
+  const cola = D.recado ? [] : ordGeral(all).filter(x => x.atend > 0 || x.pMes).slice(3, 6);
+  return { icone: 'coroa', titulo: 'Pódio <em>do mês</em>', sub: 'As três unidades', rodape: med ? 'Ordem: média de atendimentos por dia trabalhado' : '',
+    html: `<div class="pd2"><div class="palc"><div class="foco"></div><div class="raios"></div>${col(p[1], 2, 260)}${col(p[0], 1, 0)}${col(p[2], 3, 460)}</div>
+      ${cola.length ? `<div class="cola"><span class="colat">Na cola</span>${cola.map((x, k) => `<div class="coli" style="--k:${k}"><b>${k + 4}º</b>${avatar(x)}<span class="cn">${esc(x.nome)}</span><span class="cv">${curto(x)}</span></div>`).join('')}</div>` : ''}</div>` };
+}
+function telaProdutos() {
+  const l = D.produtos || [];
+  if (!l.length) return { icone: 'caixa', titulo: 'Produtos <em>mais vendidos</em>', sub: '', html: `<div class="vazio">${ic('caixa')}Nenhum produto vendido neste mês ainda.</div>` };
+  const max = l[0].q;
+  return { icone: 'caixa', titulo: 'Produtos <em>mais vendidos</em>', sub: D.produtoFoco ? 'Produto foco: ' + D.produtoFoco : 'No mês',
+    html: `<div class="grade rk pr"><div class="corpo">${l.map((x, k) => `<div class="lin${k === 0 ? ' p1' : ''}" style="--k:${k}">${medalha(k)}
+      <div class="quem"><span class="nome">${esc(x.n)}</span></div><div class="bar"><i style="width:${Math.max(4, Math.round(x.q / max * 100))}%"></i></div>
+      <div class="num"><span data-n="${x.q}">0</span><small>UNIDADES</small></div></div>`).join('')}</div></div>` };
+}
+function telaComparativo() {
+  const us = (D.unidades || []).map(u => {
+    const oc = u.oc || { atend: 0, hoje: 0, combos: 0 };
+    const l = u.profs, mes = l.reduce((s, p) => s + p.atend, 0) + oc.atend, hoje = l.reduce((s, p) => s + p.atendHoje, 0) + oc.hoje;
+    const combo = mes ? Math.round((l.reduce((s, p) => s + p.combo * p.atend, 0) + oc.combos * 100) / mes) : 0;
+    const lider = l.slice().sort((a, b) => b.atend - a.atend)[0];
+    return { nome: u.nome, cor: u.cor || '#e9c46a', fid: u.fid, mes, hoje, combo, nprof: l.length, lider, proj: u.proj, rec: u.rec, pMeta: u.pMeta, faltaAtend: u.faltaAtend };
+  }).sort((a, b) => b.mes - a.mes);
+  if (!us.length || !us.some(u => u.mes > 0)) return { icone: 'pessoas', titulo: 'Comparativo <em>entre unidades</em>', sub: '', html: `<div class="vazio">${ic('pessoas')}O comparativo aparece com os primeiros atendimentos do mês.</div>` };
+  const max = Math.max(...us.map(u => u.mes), 1);
+  return { icone: 'pessoas', titulo: 'Comparativo <em>entre unidades</em>', sub: 'Disputa entre as lojas', rodape: 'Ordem: total de atendimentos no mês',
+    html: `<div class="comp">${us.map((u, k) => `<div class="ucard" style="--uc:${esc(u.cor)};--k:${k}">
+      <div class="ucab"><span class="upos">${k + 1}</span><span class="uname">${esc(u.nome)}</span></div>
+      <div class="ubig"><span data-n="${u.mes}">0</span><small>atendimentos no mês${tem(u.proj) ? ' · ritmo ' + u.proj : ''}${u.rec ? ' · recorde ' + u.rec + ' num dia' : ''}</small></div>
+      <div class="ubar"><i style="width:${Math.max(4, tem(u.pMeta) ? Math.min(100, u.pMeta) : Math.round(u.mes / max * 100))}%"></i></div>
+      ${tem(u.pMeta) ? `<div class="umeta${u.pMeta >= 100 ? ' ok' : ''}">Meta da loja: ${u.pMeta}% · <b>${u.pMeta >= 100 ? 'batida' : 'falta ' + (100 - u.pMeta) + '%'}</b>${u.pMeta < 100 && tem(u.faltaAtend) ? ' (≈ ' + u.faltaAtend + ' atend.)' : ''}</div>` : ''}
+      <div class="umet"><div><b><span data-n="${u.hoje}">0</span></b><small>hoje</small></div><div><b>${tem(u.fid) ? `<span data-n="${u.fid}">0</span>%` : '—'}</b><small>fidelização</small></div><div><b><span data-n="${u.combo}">0</span>%</b><small>combos</small></div><div><b><span data-n="${u.nprof}">0</span></b><small>profissionais</small></div></div>
+      ${u.lider && u.lider.atend > 0 ? `<div class="ulider">${avatar(u.lider)}<div style="min-width:0"><small>líder da loja</small><b>${esc(u.lider.nome)}</b></div><span class="ulidn"><span data-n="${u.lider.atend}">0</span></span></div>` : ''}
+    </div>`).join('')}</div>` };
+}
+// Evolução: crescimento de cada barbeiro contra o mês anterior, no mesmo período de dias (vem de evolucao.json).
+let E = null, assinaturaE = '';
+function mesEvolucao() {
+  if (!E) return null;
+  const tem3 = m => (E.profs || []).filter(p => p.m[m] && p.m[m].v).length >= 3;
+  return [...(E.meses || [])].reverse().find(tem3) || null;
+}
+function telaEvolucao() {
+  const m = mesEvolucao(), nomeMes = m ? MESES[+m.slice(5) - 1] : '';
+  if (!m) return { icone: 'sobe', titulo: 'Evolução <em>dos barbeiros</em>', sub: '', html: `<div class="vazio">${ic('sobe')}A evolução aparece quando houver dois meses para comparar.</div>` };
+  const l = E.profs.filter(p => p.m[m] && p.m[m].v).map(p => ({ ...p, cresc: p.m[m].v.fat }))
+    .sort((a, b) => b.cresc - a.cresc).slice(0, 16), duas = l.length > 8;
+  const max = Math.max(...l.map(p => Math.abs(p.cresc)), 1);
+  const ant = MESES[(+m.slice(5) + 10) % 12], parcial = Object.values((E.comp || {})[m] || {}).some(c => !c.cheio);
+  return { icone: 'sobe', titulo: 'Evolução <em>dos barbeiros</em>', sub: `${nomeMes} contra ${ant}`,
+    rodape: 'Crescimento do faturamento contra o mês anterior, nos mesmos dias' + (parcial ? ' · mês em andamento' : ''),
+    html: `<div class="grade rk${duas ? ' duas' : ''}"><div class="corpo" style="--r:${Math.ceil(l.length / 2)}">${l.map((p, k) => `<div class="lin${k === 0 && p.cresc > 0 ? ' p1' : ''}" style="--k:${k}">${medalha(k)}
+      <div class="quem">${avatar(p)}<div style="min-width:0"><div class="nome">${esc(p.nome)}</div><div class="tag">${esc(p.unidade)}</div></div></div>
+      <div class="bar${p.cresc < 0 ? ' neg' : ''}"><i style="width:${Math.max(4, Math.round(Math.abs(p.cresc) / max * 100))}%"></i></div>
+      <div class="num${p.cresc > 0 ? ' ok' : p.cresc < 0 ? ' neg' : ''}">${p.cresc > 0 ? '+' : p.cresc < 0 ? '−' : ''}<span data-n="${Math.abs(p.cresc)}">0</span>%<small>${p.cresc > 0 ? 'CRESCEU' : p.cresc < 0 ? 'CAIU' : 'IGUAL'}</small></div></div>`).join('')}</div></div>` };
+}
+// Campeão do mês anterior (vem do fechamento guardado pelo gerador).
+function telaCampeao() {
+  const a = D.anterior, p = (a && a.podio) || [], nomeMes = a ? MESES[+a.mes.slice(5) - 1] : '';
+  if (p.length < 3) return { titulo: 'Campeão <em>do mês</em>', sub: '', html: `<div class="vazio">${ic('coroa')}O campeão aparece no começo do mês seguinte.</div>` };
+  const col = (x, pos, h, d) => `<div class="col c${pos}" style="--d:${d}ms">${pos === 1 ? `<div class="trofeu"><div class="disco">${ic('trofeu')}</div></div>` : ''}
+    ${avatar(x)}<div class="n">${esc(x.nome)}</div><div class="u">${esc(x.unidade)}</div><div class="val">${tem(x.pMes) ? x.pMes + '% da meta' : x.atend + ' atendimentos'}</div>
+    <div class="bloco"><div class="topo"></div><div class="frente" style="--h:${h}px"><b>${pos}</b></div></div></div>`;
+  const faixa = `<div class="kpis">${a.loja ? `<div class="kpi" style="--k:0"><span class="ki">${ic('coroa')}</span><span class="kv" style="font-size:26px">${esc(a.loja.nome)}</span><span class="kl">Loja campeã<br>${a.loja.atend} atendimentos</span></div>` : ''}${a.fid ? `<div class="kpi fd" style="--k:1"><span class="ki">${ic('coracao')}</span><span class="kv" style="font-size:26px">${esc(a.fid.nome)}</span><span class="kl">Melhor fidelização<br>${a.fid.fid}% voltaram</span></div>` : ''}</div>`;
+  return { titulo: `Campeões de <em>${nomeMes}</em>`, sub: 'Resultado final', rodape: 'Parabéns aos campeões do mês',
+    html: `${faixa}<div class="podio mini"><div class="raios"></div>${col(p[1], 2, 92, 250)}${col(p[0], 1, 126, 0)}${col(p[2], 3, 66, 450)}</div>` };
+}
+// Tela para o cliente: a equipe de cada loja e, havendo link, o QR code para agendar.
+function telaEquipe() {
+  const us = D.unidades || [], link = D.linkAgenda;
+  return { semRecado: true, titulo: 'Conheça <em>nossa equipe</em>', sub: 'Lucas Barbearia', rodape: link ? 'Aponte a câmera para o código e agende seu horário' : '',
+    depois: link ? () => qr(link) : null,
+    html: `<div class="eq${link ? ' comqr' : ''}">${us.map((u, k) => `<div class="eqc" style="--uc:${esc(u.cor || '#e9c46a')};--k:${k}"><div class="eqt">${esc(u.nome)}</div>
+      <div class="eqg">${u.profs.map(p => `<div class="eqp">${avatar(p)}<span>${esc(p.nome)}</span></div>`).join('')}</div></div>`).join('')}
+      ${link ? `<div class="eqc eqqr" style="--k:3"><div class="eqt">Agende seu horário</div><div id="qr"></div></div>` : ''}</div>` };
+}
+function qr(texto) {
+  const faz = () => { const el = $('qr'); if (el && window.QRCode) { el.innerHTML = ''; new QRCode(el, { text: texto, width: 220, height: 220, colorDark: '#0b0b0f', colorLight: '#ffffff' }); } };
+  if (window.QRCode) return faz();
+  const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload = faz; document.head.appendChild(s);
+}
+function montar() {
+  const todas = {};
+  if (D.anterior && (D.anterior.podio || []).length >= 3) todas.campeao = telaCampeao;
+  (D.unidades || []).forEach(u => { todas[slug(u.nome)] = () => telaUnidade(u); if (servUnidade(u).length) todas[slug(u.nome) + '-servicos'] = () => telaServicos(u); });
+  todas.comparativo = telaComparativo; todas.ranking = telaRanking; todas.destaques = telaDestaques; todas.combo = telaCombo; todas.fidelizacao = telaFidelizacao; todas.podio = telaPodio; if (mesEvolucao()) todas.evolucao = telaEvolucao;
+  // a tela da equipe é para o cliente: só aparece quando chamada por ?tela=equipe (não entra na rotação da equipe)
+  // produtos saiu da rotação (a API não traz produtos); só aparece por ?tela=produtos
+  telas = fixa === 'equipe' ? [telaEquipe] : fixa === 'campeao' ? [telaCampeao] : fixa === 'produtos' ? [telaProdutos] : fixa && todas[fixa] ? [todas[fixa]] : Object.values(todas);
+}
+// números que sobem contando
+function contar() {
+  const els = [...document.querySelectorAll('[data-n]')], t0 = performance.now(), dur = 1300;
+  (function passo(t) {
+    const f = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - f, 3);
+    els.forEach(el => { el.textContent = Math.round(+el.dataset.n * e); });
+    if (f < 1) requestAnimationFrame(passo);
+  })(t0);
+  setTimeout(() => els.forEach(el => { el.textContent = el.dataset.n; }), dur + 200);   // garante o valor final mesmo com a aba parada
+}
+function mostrar() {
+  if (!D) return;
+  const n = i % telas.length, t = telas[n]();
+  $('titulo').innerHTML = t.titulo; $('sub').textContent = t.sub;
+  const c = $('conteudo'); c.innerHTML = t.html;
+  c.classList.add('troca'); void c.offsetWidth; requestAnimationFrame(() => c.classList.remove('troca'));  // fade suave na troca
+  $('titulo').style.animation = 'none'; void $('titulo').offsetWidth; $('titulo').style.animation = '';
+  $('rodape').textContent = t.rodape || '';
+  if (t.depois) t.depois();
+  const rc = $('recado'); rc.hidden = !D.recado || !!t.semRecado; if (D.recado) rc.innerHTML = `${ic('megafone')}<span>${esc(D.recado)}</span>`;
+  $('pontos').innerHTML = telas.length > 1 ? telas.map((_, k) => `<i class="${k === n ? 'on' : ''}"></i>`).join('') : '';
+  const g = new Date(D.gerado), velho = (Date.now() - g) / 60000 > 180;
+  // no cabeçalho: contagem regressiva do mês e, se a leitura estiver velha, um aviso bem visível
+  const quando = g.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const mesAtual = D.mes === new Date().toISOString().slice(0, 7) || D.mes === `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
+  const r = D.diasRestam, resta = !t.semRecado && mesAtual && tem(r) ? `<span class="resta${r <= 6 ? ' reta' : ''}">${r <= 0 ? 'Último dia do mês' : r === 1 ? 'Falta 1 dia útil' : 'Faltam ' + r + ' dias úteis'}</span>` : '';
+  $('extra').innerHTML = resta + (velho && !t.semRecado ? `<span class="velho">Dados de ${quando}</span>` : '');
+  $('atual').innerHTML = (velho ? '<span class="antigo">Dados de ' : 'Atualizado ') + g.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + (velho ? '</span>' : '');
+  contar();
+}
+async function ler() {
+  let mudouE = false;
+  try {
+    const r = await fetch('evolucao.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { const t = await r.text(); if (t !== assinaturaE) { assinaturaE = t; E = JSON.parse(t); mudouE = true; } }
+  } catch (e) { /* sem evolução: a tela só não entra no rodízio */ }
+  try {
+    const r = await fetch('dados.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const txt = await r.text();
+    if (txt === assinatura) { if (mudouE && D) montar(); return; }   // nada mudou: não reinicia as animações
+    assinatura = txt; D = JSON.parse(txt); montar(); mostrar();
+  } catch (e) {
+    if (!D) { $('titulo').textContent = 'Campeonato do mês'; $('conteudo').innerHTML = `<div class="vazio">${ic('agenda')}Aguardando os dados…</div>`; }
+  }
+}
+const hora = () => { $('relogio').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+hora(); setInterval(hora, 1000);
+ler(); setInterval(ler, RELER);
+setInterval(() => { if (telas.length > 1) { i++; mostrar(); } }, TROCA);
+</script>
+</body>
+</html>

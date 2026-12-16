@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Evolução · Lucas Barbearia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#07070a; --txt:#f7f2e8; --mut:#9d968a; --fraco:#514b42;
+    --ouro:#e9c46a; --ouro2:#b8862f; --ouro3:#fff1c4; --ok:#7fe3a1; --cai:#f2876b; --prata:#cfd4dc; --bronze:#d99a6c;
+    --vidro:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.022)); --borda:rgba(255,255,255,.085);
+    --serifa:"Playfair Display",Georgia,"Times New Roman",serif; --sans:"Outfit","Segoe UI",Roboto,Arial,sans-serif;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:var(--bg); }
+  body { min-height:100vh; background:radial-gradient(900px 600px at 85% -10%,rgba(233,196,106,.16),transparent 70%),radial-gradient(700px 500px at -10% 60%,rgba(184,134,47,.10),transparent 70%),var(--bg); background-attachment:fixed; font-family:var(--sans); color:var(--txt); font-variant-numeric:tabular-nums; }
+  main { max-width:1080px; margin:0 auto; padding:28px 16px 56px; }
+  header { display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+  header img { width:64px; height:64px; object-fit:contain; flex:none; }
+  .sobre { font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--ouro); }
+  h1 { font-family:var(--serifa); font-size:clamp(26px,5vw,40px); font-weight:700; line-height:1.1; text-wrap:balance; }
+  .sub { color:var(--mut); font-size:15px; margin-top:4px; }
+
+  .ctl { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-bottom:10px; }
+  .grupo { display:flex; flex-wrap:wrap; gap:6px; }
+  .ctl button, .ctl select { font:inherit; font-size:14px; color:var(--txt); background:rgba(255,255,255,.05); border:1px solid var(--borda); border-radius:999px; padding:8px 14px; cursor:pointer; }
+  .ctl select { padding-right:10px; color-scheme:dark; }
+  .ctl button:hover { border-color:rgba(233,196,106,.5); }
+  .ctl button[aria-pressed=true] { background:linear-gradient(180deg,var(--ouro),var(--ouro2)); color:#1a1305; border-color:transparent; font-weight:600; }
+  .ctl button:focus-visible, .ctl select:focus-visible { outline:2px solid var(--ouro); outline-offset:2px; }
+  .periodo { color:var(--mut); font-size:14px; margin:6px 0 20px; line-height:1.5; }
+  .periodo b { color:var(--txt); font-weight:500; }
+
+  .aviso { background:var(--vidro); border:1px solid rgba(233,196,106,.35); border-radius:16px; padding:16px 18px; margin-bottom:22px; line-height:1.5; }
+  .aviso b { color:var(--ouro); }
+
+  .top { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:22px; }
+  .tc { position:relative; background:var(--vidro); border:1px solid var(--borda); border-radius:18px; padding:18px 16px 16px; text-align:center; overflow:hidden; min-width:0; }
+  .tc.p1 { border-color:rgba(233,196,106,.55); background:linear-gradient(180deg,rgba(233,196,106,.16),rgba(233,196,106,.03)); }
+  .tc .pos { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--m); margin-bottom:10px; }
+  .tc .av { width:76px; height:76px; font-size:26px; margin:0 auto 10px; box-shadow:0 0 0 3px var(--m),0 0 26px -4px var(--m); }
+  .tc .n { font-weight:600; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tc .u { color:var(--mut); font-size:13px; }
+  .tc .v { font-family:var(--serifa); font-size:clamp(30px,6vw,44px); font-weight:700; color:var(--ok); margin-top:6px; line-height:1; }
+  .tc .v.neg { color:var(--cai); }
+
+  .av { position:relative; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; flex:none; overflow:hidden; background:color-mix(in srgb,var(--c) 22%,#15130f); color:var(--c); font-weight:600; font-size:15px; }
+  .av img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+  .lista { background:var(--vidro); border:1px solid var(--borda); border-radius:18px; overflow:hidden; }
+  .cab, .li { display:grid; grid-template-columns:34px 44px minmax(0,1.3fr) minmax(0,1.5fr) 84px 110px; gap:12px; align-items:center; padding:12px 16px; }
+  .cab { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); border-bottom:1px solid var(--borda); padding-top:14px; padding-bottom:10px; }
+  .cab span:nth-child(5), .cab span:nth-child(6) { text-align:right; }
+  .li + .li { border-top:1px solid rgba(255,255,255,.05); }
+  .li .p { color:var(--mut); font-size:15px; text-align:center; }
+  .li .n { font-weight:500; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .li .u { color:var(--mut); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .li .val { text-align:right; font-weight:700; font-size:20px; color:var(--ok); }
+  .li .val.neg { color:var(--cai); } .li .val.zero { color:var(--mut); }
+  .li .val small { display:block; font-size:11.5px; font-weight:400; color:var(--mut); }
+  .bar { position:relative; height:10px; }
+  .bar::before { content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:rgba(255,255,255,.22); }
+  .bar i { position:absolute; top:0; height:10px; border-radius:5px; background:var(--ok); left:50%; }
+  .bar i.neg { background:var(--cai); left:auto; right:50%; }
+  .spark { justify-self:end; width:110px; height:34px; overflow:visible; }
+  .spark polyline { fill:none; stroke:var(--ouro); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .spark circle { fill:var(--ouro); }
+  .chip { justify-self:end; grid-column:4 / 6; font-size:12.5px; color:var(--mut); border:1px dashed rgba(255,255,255,.18); border-radius:999px; padding:4px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  .regras { color:var(--mut); font-size:13.5px; line-height:1.6; margin-top:18px; }
+  .regras li { margin-left:18px; }
+  .rod { color:var(--fraco); font-size:12.5px; margin-top:14px; }
+
+  @media (max-width:720px) {
+    .top { grid-template-columns:1fr; }
+    .tc { display:grid; grid-template-columns:auto 1fr auto; gap:0 12px; text-align:left; align-items:center; padding:12px 14px; }
+    .tc .pos { grid-column:1 / -1; margin-bottom:8px; } .tc .av { margin:0; width:52px; height:52px; font-size:18px; grid-row:2 / 4; }
+    .tc .v { grid-column:3; grid-row:2 / 4; margin:0; }
+    .cab { display:none; }
+    .li { grid-template-columns:22px 40px minmax(0,1fr) auto; gap:10px; padding:12px; }
+    .li .bar { grid-column:1 / -1; order:5; } .li .spark { display:none; }
+    .chip { grid-column:1 / -1; justify-self:start; }
+  }
+  @media (prefers-reduced-motion:no-preference) { .bar i { transition:width .5s ease; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="" onerror="this.style.display='none'">
+    <div>
+      <div class="sobre">Lucas Barbearia</div>
+      <h1>Evolução dos barbeiros</h1>
+      <div class="sub">Quanto cada um cresceu de um mês para o outro, em porcentagem</div>
+    </div>
+  </header>
+  <div id="app"><div class="aviso">Carregando…</div></div>
+</main>
+<script>
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const METR = { fat:['Faturamento','iFat'], atend:['Atendimentos','atend'], ticket:['Ticket médio','iTicket'], combo:['Combo','combo'] };
+const MOTIVO = { primeiro:'Primeiro mês registrado', incompleto:'Loja com dados incompletos no período', base:'Sem base no mês anterior (novo ou poucos atendimentos)', semdados:'Sem atendimentos no período', poucos:'Poucos dias trabalhados no período' };
+const diasTxt = r => r.dp ? ` · ${r.dp[0]} dias (antes ${r.dp[1]})` : '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const nomeMes = (m, ano) => MESES[+m.slice(5) - 1] + (ano ? ' de ' + m.slice(0, 4) : '');
+const mesAnt = m => { const d = new Date(+m.slice(0, 4), +m.slice(5) - 2, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const iniciais = n => n.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const avatar = p => `<span class="av" style="--c:${esc(p.cor)}"><img src="fotos/${esc(p.id)}.png" alt="" loading="lazy" onerror="this.remove()">${esc(iniciais(p.nome))}</span>`;
+const sinal = (v, un) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + un;
+let D = null;
+const E = { mes:null, metr:'fat', un:'' };
+try { const s = JSON.parse(localStorage.getItem('evolucao') || '{}'); if (METR[s.metr]) E.metr = s.metr; if (typeof s.un === 'string') E.un = s.un; } catch (e) {}
+
+function spark(p) {
+  const campo = METR[E.metr][1], ms = D.meses.slice(0, D.meses.indexOf(E.mes) + 1).slice(-6);
+  const vs = ms.map(m => p.m[m] && p.m[m].atend > 0 ? p.m[m][campo] : null).filter(v => v !== null);
+  if (vs.length < 2) return '<span></span>';
+  const mn = Math.min(...vs), mx = Math.max(...vs), W = 110, H = 34, x = i => 4 + i * (W - 8) / (vs.length - 1), y = v => mx === mn ? H / 2 : H - 5 - (v - mn) / (mx - mn) * (H - 10);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Últimos ${vs.length} meses"><polyline points="${vs.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ')}"/><circle cx="${x(vs.length - 1).toFixed(1)}" cy="${y(vs[vs.length - 1]).toFixed(1)}" r="3"/></svg>`;
+}
+function desenhar() {
+  const app = document.getElementById('app');
+  if (!D || !D.meses || !D.meses.length) { app.innerHTML = '<div class="aviso">Ainda não há dados de evolução.</div>'; return; }
+  if (!D.meses.includes(E.mes)) E.mes = D.meses[D.meses.length - 1];
+  if (E.un && !D.unidades.some(u => u.nome === E.un)) E.un = '';
+  try { localStorage.setItem('evolucao', JSON.stringify({ metr:E.metr, un:E.un })); } catch (e) {}
+  const ant = mesAnt(E.mes), un = E.metr === 'combo' ? ' p.p.' : '%';
+  const todos = D.profs.filter(p => (!E.un || p.unidade === E.un) && p.m[E.mes] && (p.m[E.mes].atend > 0 || p.m[E.mes].v));
+  const com = todos.filter(p => p.m[E.mes].v && p.m[E.mes].v[E.metr] !== null).sort((a, b) => b.m[E.mes].v[E.metr] - a.m[E.mes].v[E.metr] || b.m[E.mes].atend - a.m[E.mes].atend);
+  const sem = todos.filter(p => !com.includes(p)).sort((a, b) => b.m[E.mes].atend - a.m[E.mes].atend);
+  const escala = Math.max(10, ...com.map(p => Math.abs(p.m[E.mes].v[E.metr])));
+  const comps = D.unidades.filter(u => !E.un || u.nome === E.un).map(u => ({ u:u.nome, ...(D.comp[E.mes][u.nome] || {}) }));
+  const andamento = comps.some(c => c.cheio === false);
+  const temAnt = D.meses.includes(ant);
+  let h = `<div class="ctl">
+    <select id="selMes" aria-label="Mês">${D.meses.slice().reverse().map(m => `<option value="${m}"${m === E.mes ? ' selected' : ''}>${esc(nomeMes(m, 1))}</option>`).join('')}</select>
+    <div class="grupo" role="group" aria-label="Indicador">${Object.entries(METR).map(([k, v]) => `<button data-metr="${k}" aria-pressed="${k === E.metr}">${v[0]}</button>`).join('')}</div>
+    <div class="grupo" role="group" aria-label="Unidade"><button data-un="" aria-pressed="${!E.un}">Todas</button>${D.unidades.map(u => `<button data-un="${esc(u.nome)}" aria-pressed="${u.nome === E.un}">${esc(u.nome)}</button>`).join('')}</div>
+  </div>`;
+  if (temAnt) h += `<div class="periodo"><b>${esc(nomeMes(E.mes))}</b> contra <b>${esc(nomeMes(ant))}</b>${andamento ? ` · mês em andamento: compara os mesmos dias dos dois meses (${comps.filter(c => c.ate).map(c => esc(c.u) + ' até o dia ' + c.ate).join(', ')})` : ' · mês fechado contra mês fechado'}</div>`;
+  if (!com.length) h += `<div class="aviso">${!temAnt
+    ? `<b>O histórico começa em ${esc(nomeMes(E.mes, 1))}.</b> O crescimento em porcentagem aparece aqui assim que existir um mês anterior para comparar. Abaixo está o ponto de partida de cada barbeiro.`
+    : `<b>Ainda não dá para comparar ${esc(nomeMes(E.mes))} com ${esc(nomeMes(ant))}.</b> Veja o motivo ao lado de cada nome.`}</div>`;
+  if (com.length >= 3) {
+    const med = ['var(--ouro)', 'var(--prata)', 'var(--bronze)'];
+    h += '<div class="top">' + com.slice(0, 3).map((p, i) => { const v = p.m[E.mes].v[E.metr]; return `<div class="tc p${i + 1}" style="--m:${med[i]}"><div class="pos">${i + 1}º maior crescimento</div>${avatar(p)}<div><div class="n">${esc(p.nome)}</div><div class="u">${esc(p.unidade)}</div></div><div class="v${v < 0 ? ' neg' : ''}">${sinal(v, un)}</div></div>`; }).join('') + '</div>';
+  }
+  h += `<div class="lista"><div class="cab"><span></span><span></span><span>Barbeiro</span><span>${com.length ? 'Queda · Crescimento' : ''}</span><span>${com.length ? METR[E.metr][0] : 'Atend.'}</span><span>Últimos meses</span></div>`;
+  h += com.map((p, i) => { const r = p.m[E.mes], v = r.v[E.metr], w = Math.abs(v) / escala * 50;
+    return `<div class="li"><span class="p">${i + 1}º</span>${avatar(p)}<div><div class="n">${esc(p.nome)}</div><div class="u">${esc(p.unidade)} · ${r.atend} atend.${diasTxt(r)}</div></div><div class="bar"><i class="${v < 0 ? 'neg' : ''}" style="width:${w.toFixed(1)}%"></i></div><div class="val${v < 0 ? ' neg' : v === 0 ? ' zero' : ''}">${sinal(v, un)}</div>${spark(p)}</div>`; }).join('');
+  h += sem.map(p => { const r = p.m[E.mes];
+    return `<div class="li"><span class="p">–</span>${avatar(p)}<div><div class="n">${esc(p.nome)}</div><div class="u">${esc(p.unidade)} · ${r.atend} atendimentos</div></div><span class="chip">${esc(MOTIVO[r.motivo] || 'Sem comparação')}</span>${spark(p)}</div>`; }).join('');
+  if (!todos.length) h += '<div class="li"><span></span><span></span><div class="u">Nenhum barbeiro com dados neste mês.</div></div>';
+  h += `</div><ul class="regras">
+    <li>O percentual compara o mês escolhido com o mês anterior. Com o mês em andamento, vale o mesmo intervalo de dias nos dois meses, para a comparação ser justa.</li>
+    <li>Só entra na disputa quem teve pelo menos ${D.minBase} atendimentos e ${D.minDias || 10} dias trabalhados no período anterior, e ${D.minDias || 10} dias no período atual; quem acabou de chegar ou saiu aparece sem percentual.</li>
+    <li>Ao lado do nome aparecem os dias trabalhados nos dois períodos: quem voltou de férias ou folgou muito no mês anterior tende a mostrar um crescimento maior.</li>
+    <li>Uma loja só é comparada quando tem dados em pelo menos 80% dos dias úteis dos dois períodos.</li>
+    <li>Combo mostra a diferença em pontos percentuais (p.p.) na parcela de atendimentos com combo.</li>
+  </ul><div class="rod">Atualizado em ${new Date(D.gerado).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })}</div>`;
+  app.innerHTML = h;
+}
+document.getElementById('app').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.metr) E.metr = b.dataset.metr; else if ('un' in b.dataset) E.un = b.dataset.un; else return;
+  desenhar();
+});
+document.getElementById('app').addEventListener('change', e => { if (e.target.id === 'selMes') { E.mes = e.target.value; desenhar(); } });
+async function carregar() {
+  try { const r = await fetch('evolucao.json?t=' + Date.now(), { cache:'no-store' }); if (!r.ok) throw 0; D = await r.json(); desenhar(); }
+  catch (e) { if (!D) document.getElementById('app').innerHTML = '<div class="aviso">Não foi possível carregar os dados agora. A página tenta de novo sozinha.</div>'; }
+}
+carregar(); setInterval(carregar, 10 * 60 * 1000);
+</script>
+</body>
+</html>
